@@ -1,0 +1,291 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#750e13">
+  <meta name="description" content="Образование в MIT: направления, практическое обучение, открытые курсы и программы для специалистов.">
+  <title>Образование | MIT</title>
+  <style>
+    :root { --mit-red:#750e13; --mit-bright:#a31f34; --ink:#171717; --muted:#686868; --rule:#dedede; --content:1320px; }
+    * { box-sizing:border-box; }
+    html { scroll-behavior:smooth; }
+    body { margin:0; color:var(--ink); background:#fff; font-family:Arial,Helvetica,sans-serif; font-size:16px; line-height:1.55; }
+    a { color:inherit; text-decoration:underline; text-decoration-color:var(--mit-bright); text-underline-offset:3px; }
+    a:hover { color:var(--mit-bright); }
+    button { font:inherit; }
+    .skip { position:absolute; top:-60px; left:14px; z-index:20; padding:10px 14px; color:#111; background:white; }
+    .skip:focus { top:10px; }
+    .site-header { height:60px; background:var(--mit-red); color:white; display:flex; align-items:stretch; justify-content:space-between; }
+    .brand { display:flex; align-items:center; gap:9px; color:white; text-decoration:none; padding:0 14px; }
+    .brand-mark { font-family:Arial Black,Arial,sans-serif; font-size:36px; line-height:1; font-weight:900; letter-spacing:-.13em; white-space:nowrap; padding-right:6px; }
+    .brand-name { font-size:11px; font-weight:700; line-height:1.02; max-width:118px; }
+    .header-controls { display:flex; align-items:stretch; }
+    .menu { position:relative; display:flex; align-items:center; border:0; border-right:1px solid rgba(255,255,255,.22); padding:0 19px; background:transparent; color:white; font-weight:700; cursor:pointer; }
+    .menu summary { list-style:none; cursor:pointer; }
+    .menu summary::-webkit-details-marker { display:none; }
+    .menu summary::after { content:"⌄"; padding-left:10px; font-size:17px; }
+    .menu[open] summary::after { content:"⌃"; }
+    .menu-panel { position:absolute; z-index:10; top:60px; right:0; width:min(340px, 92vw); padding:8px 20px 16px; background:var(--mit-red); box-shadow:0 8px 18px #0003; }
+    .menu-panel a { display:block; padding:11px 0; color:white; border-bottom:1px solid #ffffff40; text-decoration:none; }
+    .menu-panel a:hover { color:#ffd6d7; }
+    .search { width:64px; display:grid; place-items:center; background:#d63235; color:white; text-decoration:none; font-size:0; }
+    .search::before { content:""; display:block; width:15px; height:15px; border:1.7px solid white; border-radius:50%; transform:translate(-2px,-2px); }
+    .search::after { content:""; position:absolute; width:7px; height:1.7px; background:white; transform:translate(7px,8px) rotate(48deg); }
+    .search { position:relative; }
+    .breadcrumb { width:min(var(--content), calc(100% - 30px)); margin:30px auto 11px; color:#777; font-size:14px; }
+    .breadcrumb a { text-decoration:none; color:#777; }
+    .breadcrumb .slash { padding:0 10px; color:var(--mit-bright); }
+    main { width:min(var(--content), calc(100% - 30px)); margin:0 auto; }
+    .intro-lead { font-size:22px; line-height:1.29; letter-spacing:-.015em; margin:0 0 20px; }
+    .intro-copy { font-size:15px; line-height:1.6; margin:0; }
+    .intro-copy p { margin:0 0 15px; }
+    .intro-copy p:last-child { margin-bottom:0; }
+    .intro-media { margin:30px 0 73px; aspect-ratio:5 / 1; min-height:150px; overflow:hidden; background:#eee; }
+    .intro-media img { width:100%; height:100%; object-fit:cover; object-position:center 42%; }
+    .content-section { border-top:1px solid var(--rule); position:relative; padding:0 0 52px; margin-top:0; }
+    .content-section::before { content:""; display:block; height:3px; width:60%; background:#d63235; margin-top:-2px; }
+    .content-section h2 { font-size:24px; line-height:1.25; font-weight:400; margin:26px 0 19px; letter-spacing:-.02em; }
+    .content-section p { font-size:15px; line-height:1.6; margin:0 0 16px; }
+    .outline-link { display:inline-flex; align-items:center; min-height:48px; padding:10px 20px; margin:26px 0 25px; border:1px solid #d63235; color:var(--ink); text-decoration:none; font-size:14px; }
+    .outline-link:hover { background:#d63235; color:#fff; }
+    .resource-title { margin:0 0 7px; font-size:15px; line-height:1.4; font-weight:700; }
+    .resources { list-style:none; counter-reset:resources; margin:0; padding:0; }
+    .resources li { counter-increment:resources; display:flex; align-items:baseline; gap:10px; margin:0; min-height:25px; font-size:15px; line-height:1.55; }
+    .resources li::before { content:counter(resources, decimal-leading-zero) "."; flex:0 0 15px; color:#9b3b38; font-size:12px; }
+    .resources a { color:#171717; text-decoration:underline; text-decoration-color:#a31f34; text-underline-offset:4px; }
+    .resources a:hover { color:var(--mit-bright); }
+    .gallery { width:100%; margin-top:0; padding:0 15px 15px; background:var(--mit-red); }
+    .gallery h2 { width:min(var(--content), calc(100% - 0px)); margin:0 auto; padding:14px 0 17px; color:white; font-size:24px; font-weight:400; line-height:1.3; }
+    .gallery-list { width:min(var(--content), 100%); margin:0 auto; display:grid; grid-template-columns:1fr; gap:6px; }
+    .gallery-button { position:relative; display:block; padding:0; border:0; background:#33090b; width:100%; cursor:zoom-in; }
+    .gallery-button img { display:block; width:100%; max-height:600px; object-fit:cover; }
+    .gallery-button::after { content:"⌕"; position:absolute; top:12px; right:12px; width:34px; height:34px; display:grid; place-items:center; color:white; background:#0008; border:1px solid #ffffffaa; border-radius:50%; font-size:23px; line-height:1; opacity:.9; }
+    .visually-hidden { position:absolute; width:1px; height:1px; padding:0; margin:-1px; overflow:hidden; clip:rect(0,0,0,0); white-space:nowrap; border:0; }
+    dialog { width:min(1100px, 94vw); max-height:94vh; padding:0; border:0; background:#1b1111; color:white; }
+    dialog::backdrop { background:#000d; }
+    dialog img { display:block; max-width:100%; max-height:80vh; margin:auto; object-fit:contain; }
+    .dialog-caption { display:flex; justify-content:space-between; align-items:center; gap:20px; padding:12px 16px; font-size:14px; }
+    .dialog-close { border:1px solid #ffffff80; padding:5px 12px; background:transparent; color:white; cursor:pointer; }
+    .site-footer { margin-top:0; background:#211b1b; color:white; padding:38px 15px 20px; }
+    .footer-inner { width:min(var(--content), 100%); margin:0 auto; }
+    .footer-nav { display:grid; grid-template-columns:repeat(5,1fr); gap:10px 20px; padding-bottom:28px; border-bottom:1px solid #ffffff45; }
+    .footer-nav a, .footer-meta a { color:white; text-decoration-color:#d63235; font-size:14px; }
+    .footer-lockup { display:flex; align-items:center; gap:12px; padding:23px 0 18px; }
+    .footer-lockup .brand-mark { font-size:32px; }
+    .footer-lockup strong { font-size:12px; line-height:1.2; max-width:160px; }
+    .footer-meta { display:flex; flex-wrap:wrap; gap:11px 22px; color:#ddd; font-size:12px; }
+    .footer-meta a { font-size:12px; }
+    .social { display:flex; flex-wrap:wrap; gap:15px; margin-top:22px; font-size:12px; }
+    .social a { color:#eee; }
+    @media (min-width:900px) {
+      .breadcrumb { margin-top:38px; }
+      main { padding-top:0; }
+      .intro-lead { max-width:1200px; font-size:32px; line-height:1.24; }
+      .intro-copy { max-width:1150px; font-size:17px; }
+      .intro-media { margin-top:34px; margin-bottom:86px; }
+      .content-section { padding-bottom:66px; }
+      .content-section h2 { font-size:32px; margin-top:32px; }
+      .content-section p { font-size:17px; max-width:1160px; }
+      .resources li { font-size:17px; min-height:29px; }
+      .resource-title { font-size:17px; }
+      .outline-link { font-size:16px; }
+      .gallery-list { grid-template-columns:repeat(2,1fr); align-items:start; }
+      .gallery-button img { height:100%; max-height:460px; }
+      .gallery-button:first-child { grid-column:span 2; }
+    }
+    @media (max-width:620px) {
+      .brand { padding-left:12px; gap:8px; }
+      .brand-mark { font-size:32px; }
+      .brand-name { font-size:9px; max-width:108px; }
+      .menu { padding:0 13px; font-size:14px; }
+      .search { width:54px; }
+      .breadcrumb { margin-top:27px; font-size:14px; }
+      .intro-lead { font-size:21px; line-height:1.29; }
+      .intro-copy { font-size:15px; }
+      .intro-media { min-height:130px; margin-top:29px; margin-bottom:75px; }
+      .content-section h2 { font-size:24px; margin-top:26px; }
+      .content-section p { font-size:15px; }
+      .resources li { font-size:15px; }
+      .gallery { padding:0 15px 15px; }
+      .gallery h2 { font-size:23px; }
+      .gallery-button img { height:auto; aspect-ratio:1.5; }
+      .footer-nav { grid-template-columns:repeat(2,1fr); }
+    }
+    @media (prefers-reduced-motion:reduce) { html { scroll-behavior:auto; } }
+  </style>
+</head>
+<body>
+  <a class="skip" href="#main">Перейти к содержимому</a>
+  <header class="site-header">
+    <a class="brand" href="https://www.mit.edu/" aria-label="Massachusetts Institute of Technology">
+      <span class="brand-mark" aria-hidden="true">MIT</span>
+      <span class="brand-name">Massachusetts<br>Institute of<br>Technology</span>
+    </a>
+    <div class="header-controls">
+      <details class="menu">
+        <summary>Меню</summary>
+        <div class="menu-panel">
+          <a href="https://www.mit.edu/admissions-aid/">Поступление и финансовая помощь</a>
+          <a href="https://www.mit.edu/campus-life/">Жизнь в кампусе</a>
+          <a href="https://news.mit.edu/">Новости</a>
+          <a href="https://alum.mit.edu/">Выпускники</a>
+          <a href="https://www.mit.edu/about/">Об MIT</a>
+          <a href="https://learn.mit.edu/">Обучение в течение жизни</a>
+          <a href="https://giving.mit.edu/">Поддержать MIT</a>
+        </div>
+      </details>
+      <a class="search" href="https://www.mit.edu/search/" aria-label="Поиск">Поиск</a>
+    </div>
+  </header>
+
+  <div class="breadcrumb"><a href="https://www.mit.edu/">Главная</a><span class="slash">/</span><span>Образование</span></div>
+
+  <main id="main">
+    <h1 class="visually-hidden">Образование</h1>
+    <p class="intro-lead">В MIT ценят обучение через практику. На более чем 30 кафедрах пяти школ и одного колледжа студенты сочетают аналитическую строгость с любознательностью, смелым воображением и стремлением решать сложнейшие задачи на благо общества. От естественных наук и инженерии до искусства, гуманитарных и социальных наук, а также междисциплинарных программ — MIT предлагает сильную подготовку в самых разных областях.</p>
+    <div class="intro-copy">
+      <p>Студенты бакалавриата тесно работают с преподавателями, берутся за глобальные вызовы, исследуют фундаментальные вопросы и воплощают идеи в жизнь. Магистранты, докторанты и постдоки — ядро преподавательской и исследовательской работы MIT; это одно из самых талантливых и разнообразных сообществ в мире. Помимо учёбы, MIT предлагает насыщенную жизнь в кампусе: клубы, команды, программы и мероприятия помогают студентам развиваться, находить своё сообщество и заботиться о благополучии.</p>
+    </div>
+    <div class="intro-media">
+      <img src="https://www.mit.edu/files/images/201804/17423368168_543e6c57c6_b.jpg" alt="Студенты работают в лаборатории MIT">
+    </div>
+
+    <section class="content-section" aria-labelledby="schools-title">
+      <h2 id="schools-title">Школы, кафедры и колледж</h2>
+      <p>Преподаватели MIT задают высокий мировой стандарт в своих областях. Это учёные-первопроходцы, которые любят преподавать и тесно связаны с практикой. Работая на стыке дисциплин, они стремятся к более глубокому пониманию и новым идеям. Многие участвуют в работе междисциплинарных лабораторий, центров, инициатив и институтов, которые решают важные задачи — от развития чистой энергетики до борьбы с раком.</p>
+      <p>Колледж вычислительной техники MIT Schwarzman объединяет обучение и исследования во всех пяти школах.</p>
+      <a class="outline-link" href="https://www.mit.edu/education/schools-and-departments/">Все кафедры и программы</a>
+      <h3 class="resource-title">Основные ресурсы</h3>
+      <ol class="resources">
+        <li><a href="https://www.mit.edu/education/schools-and-departments/">Кафедры по школам</a></li>
+        <li><a href="https://sap.mit.edu/">Школа архитектуры и планирования</a></li>
+        <li><a href="https://engineering.mit.edu/">Школа инженерии</a></li>
+        <li><a href="https://shass.mit.edu/">Школа гуманитарных, художественных и социальных наук</a></li>
+        <li><a href="https://mitsloan.mit.edu/">Школа менеджмента MIT Sloan</a></li>
+        <li><a href="https://science.mit.edu/">Школа естественных наук</a></li>
+        <li><a href="https://computing.mit.edu/">Колледж вычислительной техники MIT Schwarzman</a></li>
+      </ol>
+    </section>
+
+    <section class="content-section" aria-labelledby="teaching-title">
+      <h2 id="teaching-title">Преподавание и обучение</h2>
+      <p>Кампус MIT — мастерская, где создают будущее, а мы все учимся друг у друга. Нам нравится создавать новое и менять мир, поэтому знаковые курсы, такие как <a href="https://web.mit.edu/2.009/www/index.html">2.009</a>, делают акцент на проектировании, изобретательстве, сотрудничестве и применении знаний на практике. Благодаря программам практического обучения — <a href="https://urop.mit.edu/">UROP</a>, <a href="https://upop.mit.edu/">UPOP</a>, <a href="https://misti.mit.edu/">MISTI</a>, <a href="https://pkgcenter.mit.edu/">PKG</a>, <a href="https://web.mit.edu/iap/">IAP</a>, <a href="https://d-lab.mit.edu/">D-Lab</a>, <a href="https://neet.mit.edu/">NEET</a> и <a href="https://sandbox.mit.edu/">Sandbox</a> — студенты могут заниматься самыми разными проектами в дополнение к учебной программе и вне её: в MIT, в инновационном центре Большого Бостона и по всему миру. В кампусе есть легендарные лаборатории, десятки <a href="https://project-manus.mit.edu/">мастерских для создания проектов</a>, аэродинамическая труба, исследовательский ядерный реактор и <a href="https://glasslab.mit.edu/">лаборатория стекла</a>. Корпуса с их необычной системой нумерации создают отличные условия, чтобы раскрыть свой потенциал.</p>
+      <h3 class="resource-title">Основные ресурсы</h3>
+      <ol class="resources">
+        <li><a href="https://registrar.mit.edu/">Офис регистратора</a></li>
+        <li><a href="https://catalog.mit.edu/">Каталог курсов (MIT Bulletin)</a></li>
+        <li><a href="https://doingwell.mit.edu/">DoingWell — поддержка благополучия студентов</a></li>
+        <li><a href="https://firstyear.mit.edu/first-year-advising/">Офис поддержки студентов первого курса</a></li>
+        <li><a href="https://oge.mit.edu/">Офис последипломного образования</a></li>
+        <li><a href="https://oel.mit.edu/">Офис практического обучения</a></li>
+        <li><a href="https://tll.mit.edu/">Лаборатория преподавания и обучения</a></li>
+        <li><a href="https://advising.mit.edu/">Центр консультирования студентов бакалавриата</a></li>
+      </ol>
+    </section>
+
+    <section class="content-section" aria-labelledby="open-title">
+      <h2 id="open-title">Открытое обучение</h2>
+      <p>MIT разрабатывает новые способы преподавания и обучения в кампусе и по всему миру, создавая и внедряя цифровые технологии. <a href="https://learn.mit.edu/">MIT Learn</a> помогает выбрать возможности обучения без получения степени. Инициатива <a href="https://openlearning.mit.edu/">MIT Open Learning</a> объединяет образовательные ресурсы и меняет подходы к обучению в MIT и за его пределами.</p>
+      <h3 class="resource-title">Основные ресурсы</h3>
+      <ol class="resources">
+        <li><a href="https://learn.mit.edu/">MIT Learn</a></li>
+        <li><a href="https://openlearning.mit.edu/">MIT Open Learning</a></li>
+        <li><a href="https://openlearning.mit.edu/courses-programs/mitx-courses?f%5B0%5D=course_availability%3A62">MITx</a></li>
+        <li><a href="https://ocw.mit.edu/index.htm">OpenCourseWare</a></li>
+        <li><a href="https://micromasters.mit.edu/">MITx MicroMasters</a></li>
+        <li><a href="https://openlearning.mit.edu/campus/digital-innovations">Цифровые образовательные проекты в кампусе</a></li>
+      </ol>
+    </section>
+
+    <section class="content-section" aria-labelledby="professional-title">
+      <h2 id="professional-title">Профессиональное и управленческое образование</h2>
+      <p>Для руководителей, менеджеров, предпринимателей и технических специалистов, которые хотят познакомиться с новыми идеями и результатами исследований MIT, институт предлагает десятки программ профессионального и управленческого образования. Часть проходит онлайн, часть — в кампусе. Продолжительность программ — от двух дней до 20 месяцев; все они ориентированы на практические решения для реального мира.</p>
+      <h3 class="resource-title">Основные ресурсы</h3>
+      <ol class="resources">
+        <li><a href="https://learn.mit.edu/">MIT Learn</a></li>
+        <li><a href="https://prolearn.mit.edu/">Профессиональное и управленческое обучение</a></li>
+        <li><a href="https://professional.mit.edu/">MIT Professional Education — Школа инженерии</a></li>
+        <li><a href="https://executive.mit.edu/">Программы для руководителей Школы менеджмента Sloan</a></li>
+        <li><a href="https://xpro.mit.edu/">MIT xPRO</a></li>
+      </ol>
+    </section>
+
+    <section class="content-section" aria-labelledby="k12-title">
+      <h2 id="k12-title">Ресурсы для школьников и учителей</h2>
+      <p>Нас восхищают красота и созидательная сила науки, технологий, инженерии и математики. Мы стремимся пробудить такой же интерес у школьников — от детского сада до старших классов: во время занятий, после школы и летом. В регионе MIT предлагает ученикам, учителям и семьям практические программы — от организованных экскурсий до инициатив, которые поддерживают интерес девочек к технологиям и науке. Для педагогов также есть материалы, которые помогают сделать науку и инженерию понятными и увлекательными.</p>
+      <h3 class="resource-title">Основные ресурсы</h3>
+      <ol class="resources">
+        <li><a href="https://oeop.mit.edu/resources/other-k-12-science-and-engineering-opportunities-mit">Возможности в области науки и инженерии для школьников</a></li>
+        <li><a href="https://outreach.mit.edu/">Программы MIT для школьников и учителей</a></li>
+        <li><a href="https://appinventor.mit.edu/">App Inventor</a></li>
+        <li><a href="https://scratch.mit.edu/">Scratch</a></li>
+        <li><a href="https://tsl.mit.edu/">Лаборатория образовательных систем</a></li>
+        <li><a href="https://lemelson.mit.edu/">Программа Lemelson–MIT</a></li>
+        <li><a href="https://raise.mit.edu/engage-with-us/k-12/">Инициатива MIT RAISE</a></li>
+      </ol>
+    </section>
+  </main>
+
+  <section class="gallery" aria-labelledby="gallery-title">
+    <h2 id="gallery-title">Образование в MIT: изнутри</h2>
+    <div class="gallery-list">
+      <button class="gallery-button" type="button" data-image="https://www.mit.edu/files/images/201804/17423368168_543e6c57c6_b.jpg" data-caption="Работа в кузнице лаборатории обработки материалов имени Мертона К. Флемингса"><img src="https://www.mit.edu/files/images/201804/17423368168_543e6c57c6_b.jpg" alt="Студент в защитных очках и преподаватель работают вместе"><span class="visually-hidden">Работа в кузнице лаборатории обработки материалов имени Мертона К. Флемингса</span></button>
+      <button class="gallery-button" type="button" data-image="https://www.mit.edu/files/images/201807/MIT-Everybody-01_0_0.jpg" data-caption="«Everybody» — первая постановка, которую придумали, отрепетировали, подготовили и показали в новом театральном здании MIT."><img src="https://www.mit.edu/files/images/201807/MIT-Everybody-01_0_0.jpg" alt="Студенты на сцене спектакля"><span class="visually-hidden">«Everybody» — первая постановка, которую придумали, отрепетировали, подготовили и показали в новом театральном здании MIT.</span></button>
+      <button class="gallery-button" type="button" data-image="https://www.mit.edu/files/images/201804/14220869298_2745a67115_b.jpg" data-caption="Бесконечный коридор соединяет многие главные корпуса MIT."><img src="https://www.mit.edu/files/images/201804/14220869298_2745a67115_b.jpg" alt="Студенты идут по Бесконечному коридору MIT"><span class="visually-hidden">Бесконечный коридор соединяет многие главные корпуса MIT.</span></button>
+      <button class="gallery-button" type="button" data-image="https://www.mit.edu/files/images/201804/8070940629_ea0cdbfc10_b.jpg" data-caption="Студенты MIT работают над солнечным электромобилем."><img src="https://www.mit.edu/files/images/201804/8070940629_ea0cdbfc10_b.jpg" alt="Студенты собирают солнечный электромобиль"><span class="visually-hidden">Студенты MIT работают над солнечным электромобилем.</span></button>
+      <button class="gallery-button" type="button" data-image="https://www.mit.edu/files/images/201806/DSC5001-Photo%20by%20Christopher%20Harting_preview.jpeg" data-caption="Сотрудничество — одна из отличительных черт образования в MIT."><img src="https://www.mit.edu/files/images/201806/DSC5001-Photo%20by%20Christopher%20Harting_preview.jpeg" alt="Студенты и преподаватели работают вместе за столами"><span class="visually-hidden">Сотрудничество — одна из отличительных черт образования в MIT.</span></button>
+      <button class="gallery-button" type="button" data-image="https://www.mit.edu/files/images/201807/7256117846_f8299f7ba1_o.jpg" data-caption="MIT стремится соединить строгую академическую подготовку с радостью открытий."><img src="https://www.mit.edu/files/images/201807/7256117846_f8299f7ba1_o.jpg" alt="Студенты слушают лекцию в аудитории"><span class="visually-hidden">MIT стремится соединить строгую академическую подготовку с радостью открытий.</span></button>
+    </div>
+  </section>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <nav class="footer-nav" aria-label="Навигация по сайту MIT">
+        <a href="https://www.mit.edu/education/">Образование</a>
+        <a href="https://www.mit.edu/research/">Исследования</a>
+        <a href="https://www.mit.edu/innovation/">Инновации</a>
+        <a href="https://www.mit.edu/admissions-aid/">Поступление и финансовая помощь</a>
+        <a href="https://www.mit.edu/campus-life/">Жизнь в кампусе</a>
+        <a href="https://news.mit.edu/">Новости</a>
+        <a href="https://www.mit.edu/about/">Об MIT</a>
+        <a href="https://alum.mit.edu/">Выпускники</a>
+        <a href="https://learn.mit.edu/">Обучение в течение жизни</a>
+        <a href="https://giving.mit.edu/">Поддержать MIT</a>
+      </nav>
+      <a class="footer-lockup" href="https://www.mit.edu/" style="color:white;text-decoration:none"><span class="brand-mark">MIT</span><strong>Massachusetts Institute of Technology</strong></a>
+      <div class="footer-meta">
+        <span><a href="https://www.google.com/maps/place/Massachusetts+Institute+of+Technology/">77 Massachusetts Avenue, Кембридж, Массачусетс, США</a></span>
+        <a href="https://www.mit.edu/visitmit">Посетить MIT</a>
+        <a href="https://whereis.mit.edu/">Карта</a>
+        <a href="https://calendar.mit.edu/">События</a>
+        <a href="https://www.mit.edu/search/?redirect-origin=legacy&amp;tab=directory">Люди</a>
+        <a href="https://hr.mit.edu/jobs">Вакансии</a>
+        <a href="https://www.mit.edu/contact">Контакты</a>
+        <a href="https://www.mit.edu/privacy">Конфиденциальность</a>
+        <a href="https://www.mit.edu/accessibility">Доступность</a>
+      </div>
+      <div class="social"><a href="https://socialmediahub.mit.edu/">Социальные сети MIT</a><a href="https://twitter.com/mit">X</a><a href="https://facebook.com/MITnews">Facebook</a><a href="https://youtube.com/mit">YouTube</a><a href="https://instagram.com/mit/">Instagram</a></div>
+    </div>
+  </footer>
+
+  <dialog id="photo-dialog" aria-label="Фотография из жизни MIT">
+    <img id="dialog-image" alt="">
+    <div class="dialog-caption"><span id="dialog-text"></span><button class="dialog-close" type="button">Закрыть</button></div>
+  </dialog>
+  <script>
+    const photoDialog = document.getElementById('photo-dialog');
+    const dialogImage = document.getElementById('dialog-image');
+    const dialogText = document.getElementById('dialog-text');
+    document.querySelectorAll('.gallery-button').forEach((button) => {
+      button.addEventListener('click', () => {
+        dialogImage.src = button.dataset.image;
+        dialogText.textContent = button.dataset.caption;
+        photoDialog.showModal();
+      });
+    });
+    document.querySelector('.dialog-close').addEventListener('click', () => photoDialog.close());
+    photoDialog.addEventListener('click', (event) => { if (event.target === photoDialog) photoDialog.close(); });
+  </script>
+</body>
+</html>
